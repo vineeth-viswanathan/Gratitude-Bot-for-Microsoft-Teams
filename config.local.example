@@ -1,0 +1,36 @@
+# Local Development Environment Configuration
+# Copy this file to .env for local testing
+
+# Bot Configuration (leave empty for local testing with emulator)
+MICROSOFT_APP_ID=
+MICROSOFT_APP_PASSWORD=
+
+# Database Configuration - Use Cosmos DB Emulator for local testing
+# Download from: https://aka.ms/cosmosdb-emulator
+COSMOS_DB_ENDPOINT=https://localhost:8081
+COSMOS_DB_KEY=C2y6yDjf5/R+ob0N8A7Cgv30VRDJIWEHLM+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==
+COSMOS_DB_DATABASE_NAME=gratitude-bot-local
+COSMOS_DB_CONTAINER_NAME=gratitude-responses
+
+# Server Configuration
+PORT=3978
+NODE_ENV=development
+BOT_BASE_URL=http://localhost:3978
+
+# Teams Configuration (not needed for local testing)
+TEAMS_CHANNEL_ID=test-channel
+TEAMS_TENANT_ID=test-tenant
+
+# Bot Settings
+DEFAULT_PROMPT_FREQUENCY=daily
+DEFAULT_SUMMARY_DAY=friday
+ENABLE_ANONYMOUS_POSTING=true
+
+# Scheduling Configuration
+PROMPT_TIME=09:00
+SUMMARY_TIME=17:00
+TIMEZONE=America/New_York
+
+# Development flags
+DEBUG_MODE=true
+SKIP_AUTH_VALIDATION=true 

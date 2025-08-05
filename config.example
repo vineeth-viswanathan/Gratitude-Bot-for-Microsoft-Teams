@@ -1,0 +1,29 @@
+# Bot Configuration
+BOT_ID=your-bot-id
+BOT_PASSWORD=your-bot-password
+MICROSOFT_APP_ID=your-app-id
+MICROSOFT_APP_PASSWORD=your-app-password
+
+# Azure Cosmos DB Configuration
+COSMOS_DB_ENDPOINT=https://your-cosmosdb-account.documents.azure.com:443/
+COSMOS_DB_KEY=your-cosmos-db-primary-key
+COSMOS_DB_DATABASE_NAME=gratitude-bot-db
+COSMOS_DB_CONTAINER_NAME=gratitude-responses
+
+# Teams Configuration
+TEAMS_CHANNEL_ID=your-public-channel-id
+TEAMS_TENANT_ID=your-tenant-id
+
+# Bot Settings
+DEFAULT_PROMPT_FREQUENCY=daily
+DEFAULT_SUMMARY_DAY=friday
+ENABLE_ANONYMOUS_POSTING=true
+
+# Server Configuration
+PORT=3978
+NODE_ENV=development
+
+# Scheduling Configuration
+PROMPT_TIME=09:00
+SUMMARY_TIME=17:00
+TIMEZONE=America/New_York 

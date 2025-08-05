@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gratitude Bot Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #e1e8ed;
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e1e8ed;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .toggle {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #667eea;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .logs {
+            max-height: 300px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            border: 1px solid #e1e8ed;
+            border-radius: 6px;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .log-entry {
+            margin-bottom: 0.5rem;
+            padding: 0.25rem;
+        }
+
+        .log-info { color: #007bff; }
+        .log-warning { color: #ffc107; }
+        .log-error { color: #dc3545; }
+
+        .user-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        .user-item:last-child {
+            border-bottom: none;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .user-details {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e1e8ed;
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 Gratitude Bot Admin</h1>
+        <p>Manage and configure your team's gratitude experience</p>
+    </div>
+
+    <div class="container">
+        <!-- Alert Messages -->
+        <div id="alertContainer"></div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('dashboard')">Dashboard</div>
+            <div class="tab" onclick="showTab('settings')">Settings</div>
+            <div class="tab" onclick="showTab('users')">Users</div>
+            <div class="tab" onclick="showTab('logs')">Logs</div>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalMessages">-</div>
+                    <div class="stat-label">Total Messages</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="activeUsers">-</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="todayMessages">-</div>
+                    <div class="stat-label">Today's Messages</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="weekMessages">-</div>
+                    <div class="stat-label">This Week</div>
+                </div>
+            </div>
+
+            <div class="dashboard">
+                <div class="card">
+                    <h2>🎯 Quick Actions</h2>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <button class="btn" onclick="sendTestPrompt()">Send Test Prompt</button>
+                        <button class="btn btn-secondary" onclick="sendWeeklySummary()">Send Weekly Summary</button>
+                        <button class="btn btn-success" onclick="refreshStats()">Refresh Statistics</button>
+                        <button class="btn btn-info" onclick="addDemoMessage()">Add Demo Message</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>📊 Recent Activity</h2>
+                    <div id="recentActivity">
+                        <p>Loading recent activity...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings" class="tab-content">
+            <div class="card">
+                <h2>⚙️ Bot Configuration</h2>
+                <form id="settingsForm">
+                    <div class="form-group">
+                        <label for="defaultFrequency">Default Prompt Frequency</label>
+                        <select id="defaultFrequency" class="form-control">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="disabled">Disabled</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="promptTime">Default Prompt Time</label>
+                        <input type="time" id="promptTime" class="form-control" value="09:00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="summaryDay">Weekly Summary Day</label>
+                        <select id="summaryDay" class="form-control">
+                            <option value="friday">Friday</option>
+                            <option value="monday">Monday</option>
+                            <option value="sunday">Sunday</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="enableAnonymous"> Allow Anonymous Posts
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="publicChannelId">Public Channel ID</label>
+                        <input type="text" id="publicChannelId" class="form-control" placeholder="Enter Teams channel ID">
+                    </div>
+
+                    <button type="submit" class="btn">Save Settings</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="users" class="tab-content">
+            <div class="card">
+                <h2>👥 User Management</h2>
+                <div class="user-list" id="userList">
+                    <p>Loading users...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs Tab -->
+        <div id="logs" class="tab-content">
+            <div class="card">
+                <h2>📝 System Logs</h2>
+                <div style="margin-bottom: 1rem;">
+                    <button class="btn btn-secondary" onclick="refreshLogs()">Refresh Logs</button>
+                    <button class="btn btn-danger" onclick="clearLogs()">Clear Logs</button>
+                </div>
+                <div class="logs" id="systemLogs">
+                    <p>Loading logs...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Management
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Load data for the tab
+            loadTabData(tabName);
+        }
+
+        function loadTabData(tabName) {
+            switch(tabName) {
+                case 'dashboard':
+                    loadDashboard();
+                    break;
+                case 'settings':
+                    loadSettings();
+                    break;
+                case 'users':
+                    loadUsers();
+                    break;
+                case 'logs':
+                    loadLogs();
+                    break;
+            }
+        }
+
+        // Dashboard Functions
+        async function loadDashboard() {
+            try {
+                const response = await fetch('/api/admin/stats');
+                const stats = await response.json();
+                
+                document.getElementById('totalMessages').textContent = stats.totalMessages || 0;
+                document.getElementById('activeUsers').textContent = stats.activeUsers || 0;
+                document.getElementById('todayMessages').textContent = stats.todayMessages || 0;
+                document.getElementById('weekMessages').textContent = stats.weekMessages || 0;
+                
+                loadRecentActivity();
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        async function loadRecentActivity() {
+            try {
+                const response = await fetch('/api/admin/recent-activity');
+                const activities = await response.json();
+                
+                const activityHtml = activities.map(activity => 
+                    `<div class="log-entry">
+                        <strong>${activity.time}</strong>: ${activity.message}
+                    </div>`
+                ).join('');
+                
+                document.getElementById('recentActivity').innerHTML = activityHtml || '<p>No recent activity.</p>';
+            } catch (error) {
+                document.getElementById('recentActivity').innerHTML = '<p>Error loading activity.</p>';
+            }
+        }
+
+        // Settings Functions
+        async function loadSettings() {
+            try {
+                const response = await fetch('/api/admin/settings');
+                const settings = await response.json();
+                
+                document.getElementById('defaultFrequency').value = settings.defaultFrequency || 'daily';
+                document.getElementById('promptTime').value = settings.promptTime || '09:00';
+                document.getElementById('summaryDay').value = settings.summaryDay || 'friday';
+                document.getElementById('enableAnonymous').checked = settings.enableAnonymous || false;
+                document.getElementById('publicChannelId').value = settings.publicChannelId || '';
+            } catch (error) {
+                console.error('Error loading settings:', error);
+            }
+        }
+
+        document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const settings = {
+                defaultFrequency: document.getElementById('defaultFrequency').value,
+                promptTime: document.getElementById('promptTime').value,
+                summaryDay: document.getElementById('summaryDay').value,
+                enableAnonymous: document.getElementById('enableAnonymous').checked,
+                publicChannelId: document.getElementById('publicChannelId').value
+            };
+            
+            try {
+                const response = await fetch('/api/admin/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(settings)
+                });
+                
+                if (response.ok) {
+                    showAlert('Settings saved successfully!', 'success');
+                } else {
+                    showAlert('Error saving settings.', 'danger');
+                }
+            } catch (error) {
+                showAlert('Error saving settings.', 'danger');
+            }
+        });
+
+        // User Management
+        async function loadUsers() {
+            try {
+                const response = await fetch('/api/admin/users');
+                const users = await response.json();
+                
+                const userHtml = users.map(user => 
+                    `<div class="user-item">
+                        <div class="user-info">
+                            <div class="user-name">${user.name}</div>
+                            <div class="user-details">
+                                Frequency: ${user.frequency} | 
+                                Last Active: ${new Date(user.lastActive).toLocaleDateString()}
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn btn-secondary" onclick="sendTestPromptToUser('${user.id}')">
+                                Test Prompt
+                            </button>
+                        </div>
+                    </div>`
+                ).join('');
+                
+                document.getElementById('userList').innerHTML = userHtml || '<p>No users found.</p>';
+            } catch (error) {
+                document.getElementById('userList').innerHTML = '<p>Error loading users.</p>';
+            }
+        }
+
+        // Logs
+        async function loadLogs() {
+            try {
+                const response = await fetch('/api/admin/logs');
+                const logs = await response.json();
+                
+                const logHtml = logs.map(log => 
+                    `<div class="log-entry log-${log.level}">
+                        [${log.timestamp}] ${log.message}
+                    </div>`
+                ).join('');
+                
+                document.getElementById('systemLogs').innerHTML = logHtml || '<p>No logs available.</p>';
+            } catch (error) {
+                document.getElementById('systemLogs').innerHTML = '<p>Error loading logs.</p>';
+            }
+        }
+
+        // Action Functions
+        async function sendTestPrompt() {
+            try {
+                const response = await fetch('/api/admin/test-prompt', { method: 'POST' });
+                if (response.ok) {
+                    showAlert('Test prompt sent successfully!', 'success');
+                } else {
+                    showAlert('Error sending test prompt.', 'danger');
+                }
+            } catch (error) {
+                showAlert('Error sending test prompt.', 'danger');
+            }
+        }
+
+        async function sendWeeklySummary() {
+            try {
+                const response = await fetch('/api/admin/weekly-summary', { method: 'POST' });
+                if (response.ok) {
+                    showAlert('Weekly summary sent successfully!', 'success');
+                } else {
+                    showAlert('Error sending weekly summary.', 'danger');
+                }
+            } catch (error) {
+                showAlert('Error sending weekly summary.', 'danger');
+            }
+        }
+
+        function refreshStats() {
+            loadDashboard();
+            showAlert('Statistics refreshed!', 'success');
+        }
+
+        async function addDemoMessage() {
+            try {
+                const response = await fetch('/api/admin/add-demo-message', { method: 'POST' });
+                if (response.ok) {
+                    const result = await response.json();
+                    showAlert('Demo gratitude message added! Check the stats for updates.', 'success');
+                    // Refresh stats to show the new message count
+                    setTimeout(() => {
+                        loadDashboard();
+                    }, 500);
+                } else {
+                    showAlert('Error adding demo message.', 'danger');
+                }
+            } catch (error) {
+                showAlert('Error adding demo message.', 'danger');
+            }
+        }
+
+        function refreshLogs() {
+            loadLogs();
+        }
+
+        async function clearLogs() {
+            if (confirm('Are you sure you want to clear all logs?')) {
+                try {
+                    const response = await fetch('/api/admin/logs', { method: 'DELETE' });
+                    if (response.ok) {
+                        loadLogs();
+                        showAlert('Logs cleared successfully!', 'success');
+                    } else {
+                        showAlert('Error clearing logs.', 'danger');
+                    }
+                } catch (error) {
+                    showAlert('Error clearing logs.', 'danger');
+                }
+            }
+        }
+
+        // Utility Functions
+        function showAlert(message, type) {
+            const alertHtml = `
+                <div class="alert alert-${type}">
+                    ${message}
+                </div>
+            `;
+            
+            document.getElementById('alertContainer').innerHTML = alertHtml;
+            
+            setTimeout(() => {
+                document.getElementById('alertContainer').innerHTML = '';
+            }, 5000);
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            loadDashboard();
+        });
+    </script>
+</body>
+</html> 

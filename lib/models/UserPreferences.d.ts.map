@@ -1,0 +1,1 @@
+{"version":3,"file":"UserPreferences.d.ts","sourceRoot":"","sources":["../../src/models/UserPreferences.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,eAAe;IAC5B,MAAM,EAAE,MAAM,CAAC;IACf,SAAS,EAAE,OAAO,GAAG,QAAQ,GAAG,UAAU,CAAC;IAC3C,UAAU,EAAE,MAAM,CAAC;IACnB,QAAQ,EAAE,MAAM,CAAC;IACjB,0BAA0B,EAAE,OAAO,CAAC;IACpC,WAAW,EAAE,IAAI,CAAC;IAClB,aAAa,CAAC,EAAE,MAAM,EAAE,CAAC;CAC5B"}
